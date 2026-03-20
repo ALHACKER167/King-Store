@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>King Store – Top Up Game Terpercaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header__container">
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger-btn" onclick="toggleSidebar()">
+      <div class="ham-line"></div>
+      <div class="ham-line"></div>
+      <div class="ham-line"></div>
+    </div>
+
+    <!-- Logo -->
+    <div class="header__logo-tagline">
+      <div class="logo-wrap" onclick="goHome()">
+        <img src="assets/img/logo.svg" alt="King Store" class="logo-img" onerror="this.style.display='none';document.getElementById('logo-text').style.display='flex'">
+        <div class="logo-text-fallback" id="logo-text">
+          <span class="logo-crown">♛</span>
+          <span class="logo-name">KING<span class="logo-store">STORE</span></span>
+        </div>
+      </div>
+      <span class="header-tagline">Top Up Game Terpercaya, Proses Instan</span>
+    </div>
+
+    <!-- Search -->
+    <div class="header__search">
+      <div class="search-icon-btn" onclick="toggleSearch()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="22" height="22"><path d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l4.53 4.531a1 1 0 0 0 1.415-1.414l-4.531-4.531A8.5 8.5 0 0 0 10.5 2ZM4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Z"/></svg>
+      </div>
+      <div class="search-overlay" id="search-overlay">
+        <div class="search-box-full">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="18" height="18"><path d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l4.53 4.531a1 1 0 0 0 1.415-1.414l-4.531-4.531A8.5 8.5 0 0 0 10.5 2ZM4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Z"/></svg>
+          <input type="text" id="search-input" placeholder="Cari game atau voucher..." oninput="doSearch(this.value)" autocomplete="off">
+          <button class="search-close" onclick="toggleSearch()">✕</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+
+    <!-- Right area -->
+    <div class="header__right">
+      <div id="guest-btns">
+        <button class="btn-signup" onclick="openModal('login')">Masuk</button>
+        <button class="btn-signup btn-signup--alt" onclick="openModal('register')">Daftar</button>
+      </div>
+      <div id="user-btns" class="user-area hidden">
+        <div class="wallet-pill" onclick="openPage('dashboard','deposit')">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M21 18v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1"/><path d="M15 12H3"/><polyline points="9 16 3 10 9 4"/></svg>
+          <span id="nav-saldo">Rp 0</span>
+        </div>
+        <div class="user-avatar-wrap" id="avatar-wrap">
+          <div class="user-avatar" id="nav-avatar" onclick="toggleDropdown()">U</div>
+          <div class="user-dropdown" id="user-dropdown">
+            <div class="dropdown-info">
+              <div class="dropdown-name" id="dd-name">User</div>
+              <div class="dropdown-email" id="dd-email">user@email.com</div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item" onclick="openPage('dashboard','overview');closeDropdown()">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Dashboard
+            </div>
+            <div class="dropdown-item" onclick="openPage('dashboard','history');closeDropdown()">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Riwayat Transaksi
+            </div>
+            <div class="dropdown-item admin-only hidden" onclick="openPage('admin');closeDropdown()">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+              Admin Panel
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item danger" onclick="doLogout()">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Keluar
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="logo-text-fallback" style="display:flex">
+      <span class="logo-crown">♛</span>
+      <span class="logo-name">KING<span class="logo-store">STORE</span></span>
+    </div>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-menu">
+    <div class="sidebar-item" onclick="scrollToSection('popular-section');closeSidebar()">🔥 Populer</div>
+    <div class="sidebar-item" onclick="scrollToSection('new-section');closeSidebar()">🆕 Terbaru</div>
+    <div class="sidebar-item" onclick="scrollToSection('game-section');closeSidebar()">🎮 Semua Game</div>
+    <div class="sidebar-item" onclick="scrollToSection('voucher-section');closeSidebar()">🎫 Voucher</div>
+    <div class="sidebar-item" onclick="scrollToSection('promo-section');closeSidebar()">🎁 Promo</div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-item" onclick="openPage('dashboard','overview');closeSidebar()">👤 Dashboard</div>
+    <div class="sidebar-item" onclick="openPage('dashboard','deposit');closeSidebar()">💰 Isi Saldo</div>
+  </div>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home">
+
+  <!-- BANNER SLIDER -->
+  <section class="banner-section">
+    <div class="banner-slider" id="banner-slider">
+      <div class="banner-slide active" style="background:linear-gradient(135deg,#3c1f42,#5a2d5e)">
+        <a href="#" onclick="selectGame('ml');return false" class="banner-link">
+          <img src="https://cdn1.codashop.com/S/content/common/images/promos/Dec25/KH_MLBB_X_Wing_Bank_Lucky_Draw_730x280.png" alt="Mobile Legends Promo" class="banner-img" onerror="this.closest('.banner-slide').style.background='linear-gradient(135deg,#3c1f42,#280031)'">
+        </a>
+      </div>
+      <div class="banner-slide" style="background:linear-gradient(135deg,#1a0a2e,#2d1b69)">
+        <a href="#" onclick="selectGame('ff');return false" class="banner-link">
+          <div class="banner-fallback">
+            <div class="bf-badge">🔥 HOT DEAL</div>
+            <div class="bf-title">Free Fire Diamond<br><span class="bf-accent">Harga Terbaik!</span></div>
+            <div class="bf-sub">Top up instan, proses detik ini juga</div>
+          </div>
+        </a>
+      </div>
+      <div class="banner-slide" style="background:linear-gradient(135deg,#1f3a1f,#2d5a2d)">
+        <a href="#" onclick="openModal('register');return false" class="banner-link">
+          <div class="banner-fallback">
+            <div class="bf-badge">🎁 USER BARU</div>
+            <div class="bf-title">Daftar Sekarang<br><span class="bf-accent">Bonus 15% Top Up!</span></div>
+            <div class="bf-sub">Kode: <strong>NEWUSER</strong> — hanya untuk pembelian pertama</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="banner-controls">
+      <button class="banner-arrow banner-arrow--prev" onclick="slidePrev()">‹</button>
+      <div class="banner-dots" id="banner-dots">
+        <span class="bdot active" onclick="goSlide(0)"></span>
+        <span class="bdot" onclick="goSlide(1)"></span>
+        <span class="bdot" onclick="goSlide(2)"></span>
+      </div>
+      <button class="banner-arrow banner-arrow--next" onclick="slideNext()">›</button>
+    </div>
+  </section>
+
+  <div class="main-content">
+
+    <!-- POPULAR SECTION -->
+    <section class="product-section" id="popular-section">
+      <div class="section-title">ពេញនិយម / Populer</div>
+      <div class="product-grid" id="popular-grid"></div>
+    </section>
+
+    <!-- NEW SECTION -->
+    <section class="product-section" id="new-section">
+      <div class="section-title">ថ្មី / Terbaru</div>
+      <div class="product-grid" id="new-grid"></div>
+    </section>
+
+    <!-- PROMO SECTION -->
+    <section class="promo-section-wrap" id="promo-section">
+      <div class="promo-section-inner">
+        <div class="promo-heading">ព័ត៌មាន និងការបញ្ចុះតំលៃ / Promo & Penawaran</div>
+        <div class="promo-cards" id="promo-cards"></div>
+      </div>
+    </section>
+
+    <!-- GAME SECTION -->
+    <section class="product-section" id="game-section">
+      <div class="section-title">ហ្គេម / Game</div>
+      <div class="product-grid" id="game-grid"></div>
+      <div class="expand-row">
+        <button class="expand-btn" id="expand-game-btn" onclick="expandGames()">បង្ហាញផ្សេងទៀត / Lihat Lebih Banyak ▼</button>
+      </div>
+    </section>
+
+    <!-- VOUCHER SECTION -->
+    <section class="product-section" id="voucher-section">
+      <div class="section-title">វូឈ័រ / Voucher</div>
+      <div class="product-grid" id="voucher-grid"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+      <div class="about-title">King Store Indonesia</div>
+      <div class="about-sub">Platform top-up game terpercaya dengan harga terbaik dan proses instan</div>
+      <p class="about-desc">Jutaan gamer mempercayai King Store setiap hari karena pilihan produk yang lengkap dan kemudahan proses pembelian tanpa registrasi. Item akan langsung masuk ke akun game Anda dalam hitungan detik. Top up sekarang untuk Mobile Legends, Free Fire, PUBG, Genshin Impact, dan ratusan game lainnya.</p>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">⚡</div>
+          <div><div class="about-card-title">Mudah & Cepat</div><div class="about-card-desc">Top up dalam hitungan detik, langsung masuk ke akun game Anda.</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🛡️</div>
+          <div><div class="about-card-title">Terpercaya</div><div class="about-card-desc">Platform digital terpercaya dengan jutaan transaksi berhasil.</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">💬</div>
+          <div><div class="about-card-title">Support 24/7</div><div class="about-card-desc">Tim kami siap membantu kapan saja, dalam bahasa Indonesia.</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">💳</div>
+          <div><div class="about-card-title">Banyak Metode Bayar</div><div class="about-card-desc">BCA, BRI, GoPay, OVO, DANA, QRIS, dan banyak lagi.</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🎁</div>
+          <div><div class="about-card-title">Promo Menarik</div><div class="about-card-desc">Diskon dan bonus eksklusif setiap hari untuk pelanggan setia.</div></div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-sections">
+        <div class="footer-col">
+          <strong class="footer-col-title">Untuk Publisher</strong>
+          <nav><ul>
+            <li><a href="#">Daftarkan Game Anda</a></li>
+            <li><a href="#">Pelajari Lebih Lanjut</a></li>
+          </ul></nav>
+        </div>
+        <div class="footer-col">
+          <strong class="footer-col-title">Butuh Bantuan?</strong>
+          <a href="#" class="support-link">
+            <span>💬</span>
+            <span>FAQ & Bantuan</span>
+            <span>→</span>
+          </a>
+        </div>
+        <div class="footer-col">
+          <strong class="footer-col-title">Negara</strong>
+          <div class="country-flag">🇮🇩 Indonesia</div>
+        </div>
+        <div class="footer-col">
+          <strong class="footer-col-title">Ikuti Kami:</strong>
+          <div class="social-links">
+            <a href="#" class="soc-icon">📘</a>
+            <a href="#" class="soc-icon">🎵</a>
+            <a href="#" class="soc-icon">📸</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="footer-bottom-inner">
+        <div class="footer-copy">© King Store. Hak cipta dilindungi.</div>
+        <div class="footer-links">
+          <a href="#">Syarat & Ketentuan</a>
+          <span class="fdot"></span>
+          <a href="#">Kebijakan Privasi</a>
+          <span class="fdot"></span>
+          <a href="#">Tentang Kami</a>
+        </div>
+        <svg viewBox="0 0 220 42" height="20" class="footer-logo-svg" fill="currentColor" aria-label="King Store">
+          <text x="0" y="32" font-family="serif" font-size="30" font-weight="bold" letter-spacing="1">♛ KING STORE</text>
+        </svg>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+<!-- ===== TOPUP PAGE ===== -->
+<div class="fullpage" id="page-topup">
+  <div class="page-topbar">
+    <div class="page-topbar-inner">
+      <button class="back-btn" onclick="goHome()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Kembali
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="game-header-bar" id="game-header-bar">
+      <div class="ghb-thumb" id="ghb-thumb">⚔️</div>
+      <div>
+        <div class="ghb-name" id="ghb-name">Mobile Legends</div>
+        <div class="ghb-pub" id="ghb-pub">Moonton</div>
+      </div>
+    </div>
+    <div class="topup-layout">
+      <!-- LEFT -->
+      <div class="topup-left-panel">
+        <div class="panel-card">
+          <div class="panel-title">Informasi Akun</div>
+          <div class="field-group">
+            <label class="field-label">User ID <span class="req-mark">*</span></label>
+            <input class="field-input" id="uid-input" placeholder="Contoh: 123456789" oninput="onUidInput()">
+          </div>
+          <div class="field-group" id="server-field">
+            <label class="field-label">Zone / Server ID <span class="req-mark">*</span></label>
+            <input class="field-input" id="srv-input" placeholder="Contoh: 2201" oninput="updateSummary()">
+          </div>
+          <div class="uid-verified" id="uid-verified" style="display:none">
+            <div class="uv-avatar" id="uv-avatar">?</div>
+            <div class="uv-info">
+              <div class="uv-name" id="uv-name">Memverifikasi...</div>
+              <div class="uv-sub" id="uv-sub">ID Terdeteksi</div>
+            </div>
+            <div class="uv-check">✓</div>
+          </div>
+          <div class="uid-guide-box" id="uid-guide">
+            <div class="uid-guide-title" id="guide-title">Cara mendapatkan User ID:</div>
+            <div class="uid-guide-body" id="guide-body">Buka game → Profil → Salin User ID</div>
+          </div>
+
+          <div class="field-group" style="margin-top:18px">
+            <label class="field-label">Kode Promo (Opsional)</label>
+            <div class="promo-input-row">
+              <input class="field-input" id="promo-code-input" placeholder="Masukkan kode promo" style="text-transform:uppercase">
+              <button class="promo-apply-btn" onclick="applyPromoCode()">Gunakan</button>
+            </div>
+            <div class="promo-feedback" id="promo-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="topup-right-panel">
+        <div class="panel-card">
+          <div class="panel-title">Pilih Nominal</div>
+          <div class="sku-grid" id="sku-grid"></div>
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div class="order-summary-card" id="order-summary" style="display:none">
+          <div class="os-title">Ringkasan Pesanan</div>
+          <div class="os-row"><span>Produk</span><span id="os-prod">-</span></div>
+          <div class="os-row"><span>User ID</span><span id="os-uid">-</span></div>
+          <div class="os-row" id="os-srv-row"><span>Zone ID</span><span id="os-srv">-</span></div>
+          <div class="os-row promo-row-os" id="os-promo-row" style="display:none">
+            <span>Promo</span><span id="os-promo-val" class="text-green">-</span>
+          </div>
+          <div class="os-divider"></div>
+          <div class="os-total-row">
+            <span>Total Bayar</span>
+            <span class="os-total" id="os-total">Rp 0</span>
+          </div>
+          <div class="os-saldo-row" id="os-saldo-row" style="display:none">
+            <span>Saldo Kamu</span><span id="os-saldo" class="text-accent">Rp 0</span>
+          </div>
+          <div class="buy-err" id="buy-err"></div>
+          <button class="buy-btn" onclick="doBuy()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Beli Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD PAGE ===== -->
+<div class="fullpage" id="page-dashboard">
+  <div class="page-topbar">
+    <div class="page-topbar-inner">
+      <button class="back-btn" onclick="goHome()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Beranda
+      </button>
+      <div class="page-tabs">
+        <button class="page-tab active" onclick="dTab('overview',this)">Overview</button>
+        <button class="page-tab" onclick="dTab('deposit',this)">Isi Saldo</button>
+        <button class="page-tab" onclick="dTab('history',this)">Riwayat</button>
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <!-- OVERVIEW -->
+    <div id="dt-overview">
+      <div class="dash-greet">
+        <h2>Halo, <span class="text-accent" id="d-username">User</span> 👋</h2>
+        <p id="d-email-info">Selamat datang kembali!</p>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card stat-primary">
+          <div class="stat-label">Saldo Aktif</div>
+          <div class="stat-val" id="d-saldo">Rp 0</div>
+          <button class="stat-action" onclick="dTab('deposit',null)">+ Isi Saldo</button>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Top Up</div>
+          <div class="stat-val" id="d-topup">Rp 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Transaksi</div>
+          <div class="stat-val" id="d-txcount">0</div>
+        </div>
+      </div>
+      <div class="section-head-sm">Transaksi Terbaru</div>
+      <div class="tx-list" id="d-tx-list"><div class="tx-empty">📭 Belum ada transaksi</div></div>
+    </div>
+
+    <!-- DEPOSIT -->
+    <div id="dt-deposit" style="display:none">
+      <div class="deposit-wrap">
+        <div class="panel-title">💰 Isi Saldo</div>
+        <div class="cur-saldo-bar">
+          <span>Saldo saat ini</span>
+          <span class="text-accent fw7" id="dep-cur-saldo">Rp 0</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Jumlah Deposit</label>
+          <input class="field-input" id="dep-amount" type="number" placeholder="Min. Rp 10.000">
+          <div class="quick-amounts">
+            <button class="qa-btn" onclick="setDepAmt(25000)">Rp 25K</button>
+            <button class="qa-btn" onclick="setDepAmt(50000)">Rp 50K</button>
+            <button class="qa-btn" onclick="setDepAmt(100000)">Rp 100K</button>
+            <button class="qa-btn" onclick="setDepAmt(200000)">Rp 200K</button>
+            <button class="qa-btn" onclick="setDepAmt(500000)">Rp 500K</button>
+            <button class="qa-btn" onclick="setDepAmt(1000000)">Rp 1JT</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Metode Pembayaran</label>
+          <div class="pay-methods" id="pay-methods">
+            <div class="pay-method" onclick="selPay(this,'BCA Transfer')"><span>🏦</span> BCA Transfer</div>
+            <div class="pay-method" onclick="selPay(this,'BRI Transfer')"><span>🏦</span> BRI Transfer</div>
+            <div class="pay-method" onclick="selPay(this,'BNI Transfer')"><span>🏦</span> BNI Transfer</div>
+            <div class="pay-method" onclick="selPay(this,'Mandiri')"><span>🏦</span> Mandiri</div>
+            <div class="pay-method" onclick="selPay(this,'GoPay')"><span>💚</span> GoPay</div>
+            <div class="pay-method" onclick="selPay(this,'OVO')"><span>💜</span> OVO</div>
+            <div class="pay-method" onclick="selPay(this,'DANA')"><span>🔵</span> DANA</div>
+            <div class="pay-method" onclick="selPay(this,'QRIS')"><span>📱</span> QRIS</div>
+          </div>
+        </div>
+        <div class="field-err" id="dep-err"></div>
+        <button class="buy-btn" onclick="doDeposit()">Deposit Sekarang</button>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="dt-history" style="display:none">
+      <div class="section-head-sm">Riwayat Transaksi</div>
+      <div class="tx-filter-bar">
+        <button class="tx-filter-btn active" onclick="filterTx('all',this)">Semua</button>
+        <button class="tx-filter-btn" onclick="filterTx('topup',this)">Top Up</button>
+        <button class="tx-filter-btn" onclick="filterTx('deposit',this)">Deposit</button>
+      </div>
+      <div class="tx-list" id="h-tx-list"><div class="tx-empty">📭 Belum ada transaksi</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div class="fullpage" id="page-admin">
+  <div class="page-topbar">
+    <div class="page-topbar-inner">
+      <button class="back-btn" onclick="goHome()">← Beranda</button>
+      <div class="page-tabs">
+        <button class="page-tab active" onclick="aTab('dashboard',this)">Dashboard</button>
+        <button class="page-tab" onclick="aTab('users',this)">Users</button>
+        <button class="page-tab" onclick="aTab('transactions',this)">Transaksi</button>
+        <button class="page-tab" onclick="aTab('products',this)">Produk</button>
+        <button class="page-tab" onclick="aTab('promos',this)">Promo</button>
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div id="at-dashboard">
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-accent"><div class="kpi-ico">💰</div><div><div class="kpi-lbl">Pendapatan Hari Ini</div><div class="kpi-val" id="a-today-rev">Rp 0</div></div></div>
+        <div class="kpi-card"><div class="kpi-ico">📋</div><div><div class="kpi-lbl">Transaksi Hari Ini</div><div class="kpi-val" id="a-today-tx">0</div></div></div>
+        <div class="kpi-card"><div class="kpi-ico">👥</div><div><div class="kpi-lbl">Total User</div><div class="kpi-val" id="a-total-users">0</div></div></div>
+        <div class="kpi-card"><div class="kpi-ico">💎</div><div><div class="kpi-lbl">Total Pendapatan</div><div class="kpi-val" id="a-total-rev">Rp 0</div></div></div>
+      </div>
+      <div class="admin-2col">
+        <div class="panel-card" style="flex:2">
+          <div class="panel-title">📈 Chart 7 Hari</div>
+          <div class="bar-chart-wrap" id="admin-chart"></div>
+        </div>
+        <div class="panel-card" style="flex:1">
+          <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center">
+            <span>⚡ Live</span>
+            <span class="live-tag"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <div class="live-list" id="admin-live"></div>
+        </div>
+      </div>
+    </div>
+    <div id="at-users" style="display:none">
+      <div class="panel-card">
+        <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <span>👥 Manajemen User</span>
+          <input class="field-input" style="max-width:200px" placeholder="Cari user..." oninput="filterAdminUsers(this.value)">
+        </div>
+        <div class="edit-saldo-panel" id="edit-saldo-panel" style="display:none">
+          <div class="esp-title">Edit Saldo: <span class="text-accent" id="esp-name"></span></div>
+          <div class="esp-row">
+            <select class="field-input" id="esp-action" style="max-width:120px"><option value="add">Tambah</option><option value="sub">Kurangi</option></select>
+            <input class="field-input" id="esp-amount" type="number" placeholder="Jumlah" style="max-width:160px">
+            <button class="buy-btn" style="width:auto;padding:10px 20px" onclick="applyEditSaldo()">Terapkan</button>
+            <button class="back-btn" onclick="document.getElementById('edit-saldo-panel').style.display='none'">Batal</button>
+          </div>
+        </div>
+        <div class="table-scroll"><table class="data-tbl"><thead><tr><th>#</th><th>Username</th><th>Email</th><th>Saldo</th><th>Total Topup</th><th>Tx</th><th>Aksi</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+      </div>
+    </div>
+    <div id="at-transactions" style="display:none">
+      <div class="panel-card">
+        <div class="panel-title" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <span>📋 Semua Transaksi</span>
+          <div style="display:flex;gap:6px">
+            <button class="tx-filter-btn active" onclick="filterAdminTx('all',this)">Semua</button>
+            <button class="tx-filter-btn" onclick="filterAdminTx('topup',this)">Top Up</button>
+            <button class="tx-filter-btn" onclick="filterAdminTx('deposit',this)">Deposit</button>
+          </div>
+        </div>
+        <div class="table-scroll"><table class="data-tbl"><thead><tr><th>ID</th><th>User</th><th>Produk</th><th>Nominal</th><th>Status</th><th>Waktu</th></tr></thead><tbody id="tx-tbody"></tbody></table></div>
+      </div>
+    </div>
+    <div id="at-products" style="display:none">
+      <div class="panel-card">
+        <div class="panel-title" style="display:flex;justify-content:space-between">
+          <span>💎 Kelola Produk</span>
+          <button class="btn-add" onclick="toggleAddForm('add-prod-form')">+ Tambah</button>
+        </div>
+        <div class="add-form-row" id="add-prod-form" style="display:none">
+          <input class="field-input" id="np-name" placeholder="Nama Produk" style="flex:1">
+          <input class="field-input" id="np-price" type="number" placeholder="Harga (Rp)" style="max-width:140px">
+          <input class="field-input" id="np-diamond" type="number" placeholder="Diamond" style="max-width:130px">
+          <select class="field-input" id="np-game" style="max-width:150px">
+            <option value="ml">Mobile Legends</option><option value="ff">Free Fire</option>
+            <option value="pubg">PUBG Mobile</option><option value="genshin">Genshin Impact</option>
+          </select>
+          <button class="buy-btn" style="width:auto;padding:10px 16px" onclick="addProduct()">Simpan</button>
+          <button class="back-btn" onclick="toggleAddForm('add-prod-form')">Batal</button>
+        </div>
+        <div class="table-scroll"><table class="data-tbl"><thead><tr><th>Produk</th><th>Game</th><th>Harga</th><th>Unit</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="prod-tbody"></tbody></table></div>
+      </div>
+    </div>
+    <div id="at-promos" style="display:none">
+      <div class="panel-card">
+        <div class="panel-title" style="display:flex;justify-content:space-between">
+          <span>🎁 Kelola Promo</span>
+          <button class="btn-add" onclick="toggleAddForm('add-promo-form')">+ Tambah</button>
+        </div>
+        <div class="add-form-row" id="add-promo-form" style="display:none">
+          <input class="field-input" id="pr-code" placeholder="KODE" style="max-width:130px;text-transform:uppercase">
+          <input class="field-input" id="pr-disc" type="number" placeholder="Diskon %" style="max-width:100px">
+          <input class="field-input" id="pr-bonus" type="number" placeholder="Bonus Unit" style="max-width:120px">
+          <input class="field-input" id="pr-desc" placeholder="Deskripsi" style="flex:1">
+          <input class="field-input" id="pr-limit" type="number" placeholder="Limit" style="max-width:90px">
+          <button class="buy-btn" style="width:auto;padding:10px 16px" onclick="addPromo()">Simpan</button>
+          <button class="back-btn" onclick="toggleAddForm('add-promo-form')">Batal</button>
+        </div>
+        <div class="table-scroll"><table class="data-tbl"><thead><tr><th>Kode</th><th>Diskon</th><th>Bonus</th><th>Deskripsi</th><th>Terpakai</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="promo-tbody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: LOGIN ===== -->
+<div class="modal-bg" id="m-login" onclick="modalBgClick(event,'login')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <div class="modal-logo"><span class="logo-crown" style="font-size:32px">♛</span></div>
+    <div class="modal-title">Masuk ke King Store</div>
+    <div class="modal-sub">Masuk untuk top up lebih mudah</div>
+    <div class="field-group">
+      <label class="field-label">Email</label>
+      <input class="field-input" id="l-email" type="email" placeholder="email@contoh.com" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password</label>
+      <input class="field-input" id="l-pass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="field-err" id="l-err" style="display:none"></div>
+    <button class="buy-btn" style="margin-top:8px" onclick="doLogin()">Masuk</button>
+    <div class="modal-switch">Belum punya akun? <a onclick="switchModal('login','register')">Daftar gratis</a></div>
+    <div style="text-align:center;margin-top:8px;font-size:11px;color:#918da1">Admin: admin@kingstore.id / admin123</div>
+  </div>
+</div>
+
+<!-- ===== MODAL: REGISTER ===== -->
+<div class="modal-bg" id="m-register" onclick="modalBgClick(event,'register')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('register')">✕</button>
+    <div class="modal-logo"><span class="logo-crown" style="font-size:32px">♛</span></div>
+    <div class="modal-title">Buat Akun Baru</div>
+    <div class="modal-sub">Gratis selamanya!</div>
+    <div class="field-group">
+      <label class="field-label">Username</label>
+      <input class="field-input" id="r-user" placeholder="username_kamu">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Email</label>
+      <input class="field-input" id="r-email" type="email" placeholder="email@contoh.com">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password</label>
+      <input class="field-input" id="r-pass" type="password" placeholder="Min. 6 karakter" onkeydown="if(event.key==='Enter')doRegister()">
+    </div>
+    <div class="field-err" id="r-err" style="display:none"></div>
+    <button class="buy-btn" style="margin-top:8px" onclick="doRegister()">Daftar Sekarang</button>
+    <div class="modal-switch">Sudah punya akun? <a onclick="switchModal('register','login')">Masuk</a></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: SUCCESS ===== -->
+<div class="modal-bg" id="m-success" onclick="modalBgClick(event,'success')">
+  <div class="modal-box" style="text-align:center">
+    <div style="font-size:60px;margin-bottom:8px">✅</div>
+    <div class="modal-title">Transaksi Berhasil!</div>
+    <div class="success-detail" id="success-detail"></div>
+    <button class="buy-btn" style="margin-top:20px" onclick="closeModal('success');goHome()">Kembali ke Beranda</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
